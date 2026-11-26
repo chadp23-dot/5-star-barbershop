@@ -77,14 +77,14 @@
   }
   .topnav .inner{
     width:100%;max-width:1020px;padding:0 14px;
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    display:flex;align-items:center;justify-content:center;gap:10px;
   }
   .brand{
     color:var(--bar-ink);text-decoration:none;
     font-family:"Archivo Black",sans-serif;
     font-size:1.06rem;letter-spacing:.05em;line-height:1.05;
     display:flex;align-items:center;gap:9px;min-height:44px;
-    text-align:left;white-space:nowrap;
+    text-align:center;white-space:nowrap;
   }
   .brand .bstar{
     color:#fff;background:var(--red);border-radius:50%;
@@ -103,6 +103,11 @@
   .navlinks a.navtext{border:2px solid var(--bar-ink);color:var(--bar-ink);font-weight:700;padding:9px 13px;margin-left:5px;}
   .navlinks a.navtext:hover{border-color:#f0b429;color:#f0b429;}
   @media (max-width:680px){
+    /* Phones: let the bar grow taller and wrap into two centered rows
+       (brand on top, links below) so Call Now is never clipped */
+    :root{--nav-h:112px;}
+    .topnav .inner{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:2px;}
+    .navlinks{flex-wrap:wrap;justify-content:center;}
     .navlinks a.hide-sm{display:none;}
     .brand{font-size:.95rem;}
   }
@@ -255,12 +260,12 @@
   /* Hours: pill rows */
   .hours-list{max-width:480px;margin:30px auto 0;display:flex;flex-direction:column;gap:10px;}
   .hours-row{
-    display:flex;justify-content:space-between;align-items:center;gap:14px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;
     background:var(--card);border:2px solid var(--line);border-radius:999px;
-    padding:12px 22px;font-size:1.02rem;
+    padding:12px 22px;font-size:1.02rem;text-align:center;
   }
-  .hours-row .day{font-weight:700;text-align:left;}
-  .hours-row .time{text-align:right;color:var(--ink-soft);font-weight:600;}
+  .hours-row .day{font-weight:700;text-align:center;}
+  .hours-row .time{text-align:center;color:var(--ink-soft);font-weight:600;}
   .hours-row.closed{opacity:.75;border-style:dashed;}
   .hours-row.closed .time{color:var(--red-deep);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.9rem;}
 
@@ -271,8 +276,8 @@
   .visit-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px;}
 
   footer{background:var(--bar);color:#bdb096;padding:42px 20px 110px;text-align:center;}
-  footer .fname{font-family:"Archivo Black",sans-serif;font-size:1.45rem;color:#faf5ea;letter-spacing:.03em;text-transform:uppercase;margin:0;}
-  footer .ftag{font-family:"Caveat",cursive;font-weight:700;color:#f0b429;font-size:1.35rem;margin:2px 0 0;}
+  footer .fname{font-family:"Archivo Black",sans-serif;font-size:1.45rem;color:#faf5ea;letter-spacing:.03em;text-transform:uppercase;margin:0 auto;text-align:center;}
+  footer .ftag{font-family:"Caveat",cursive;font-weight:700;color:#f0b429;font-size:1.35rem;margin:2px auto 0;text-align:center;}
   footer p{margin:10px auto;max-width:520px;font-size:.97rem;}
   footer a{color:#f0b429;font-weight:600;}
 
@@ -299,11 +304,11 @@
   }
   .stack-title{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:1.45rem;line-height:1.15;margin:0 0 4px;}
   .stack-sub{color:var(--ink-soft);margin:0 auto 8px;max-width:440px;}
-  .stack-list{list-style:none;margin:14px auto 0;padding:0;max-width:460px;text-align:left;}
+  .stack-list{list-style:none;margin:14px auto 0;padding:0;max-width:460px;text-align:center;}
   .stack-list li{
-    display:flex;gap:12px;align-items:flex-start;
+    display:flex;flex-direction:column;gap:6px;align-items:center;
     padding:13px 4px;border-bottom:2px dashed var(--line);
-    font-size:1.03rem;
+    font-size:1.03rem;text-align:center;
   }
   .stack-list li:last-child{border-bottom:none;}
   .stack-list .chk{
